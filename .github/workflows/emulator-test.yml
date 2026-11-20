@@ -3,6 +3,9 @@ name: Emulator test
 on:
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -44,3 +47,14 @@ jobs:
         with:
           name: screenshots
           path: shots/
+
+      - name: Save results to the test-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cp -r shots/. /tmp/res/ || true
+          cd /tmp/res
+          git init -q -b test-results
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -q -m "Emulator results ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" test-results
