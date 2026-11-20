@@ -29,7 +29,7 @@ final class CalCards {
             float pad = Math.min(w, h) * 0.07f;
             float leftW = wide ? (w - 2 * pad) * 0.56f : w - 2 * pad;
             float L = pad, R = pad + leftW;
-            float gridBottom = wide ? h - pad : h * 0.62f;
+            float gridBottom = wide ? h - pad : h * 0.66f;
 
             Calendar m = Calendar.getInstance();
             m.clear();
@@ -58,7 +58,7 @@ final class CalCards {
             String[] wd = {"M", "T", "W", "T", "F", "S", "S"};
             for (int i = 0; i < 7; i++) text(c, wd[i], L + cw * (i + .5f), wy, ws, DIM, MED, Paint.Align.CENTER);
             float rTop = wy + ws * 0.5f, rh = (gridBottom - rTop) / rows;
-            float rad = Math.min(cw, rh) * 0.42f, ds = rad * 0.95f;
+            float rad = Math.min(cw, rh) * 0.46f, ds = Math.min(cw, rh) * 0.5f;
             int a = acc();
             for (int day = 1; day <= days; day++) {
                 int cell = first + day - 1, col = cell % 7, row = cell / 7;

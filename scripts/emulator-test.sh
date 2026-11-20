@@ -38,17 +38,14 @@ adb shell run-as $PKG mkdir -p shared_prefs
 adb shell run-as $PKG cp /data/local/tmp/standby.xml shared_prefs/standby.xml
 
 adb shell am start -n $PKG/.MainActivity
-shot 01_welcome 6
+sleep 6
 
 # screen size in landscape
 read -r A B < <(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | tr 'x' ' ')
 W=$(( A > B ? A : B )); H=$(( A > B ? B : A ))
 echo "screen ${W}x${H}"
 
-# dismiss welcome: focus the button and press it
-adb shell input keyevent KEYCODE_DPAD_DOWN
-adb shell input keyevent KEYCODE_ENTER
-shot 02_widgets 3
+shot 02_widgets 1
 
 # left stack: swipe up -> Timer
 swipe $(pct $W 250) $(pct $H 750) $(pct $W 250) $(pct $H 250)
@@ -90,24 +87,40 @@ shot 13_stopwatch
 tap $(pct $W 352) $(pct $H 820)
 shot 14_stopwatch_running 4
 
-# settings: long-press, then turn night mode on (off -> auto -> on)
+# settings: long-press opens the settings list
 adb shell input swipe $(pct $W 500) $(pct $H 500) $(pct $W 500) $(pct $H 500) 1500
 shot 15_settings 2
-adb shell input keyevent KEYCODE_DPAD_DOWN
-adb shell input keyevent KEYCODE_ENTER
-sleep 2
-adb shell input keyevent KEYCODE_DPAD_DOWN
-adb shell input keyevent KEYCODE_ENTER
-shot 16_settings_night_on 2
 adb shell input keyevent KEYCODE_BACK
-shot 17_night_mode 2
+sleep 1
 
-# screen saver (dream) mode
+# night mode: restart the app with night mode forced on
+adb shell am force-stop $PKG
+adb push scripts/test-prefs-night.xml /data/local/tmp/standby.xml
+adb shell chmod 644 /data/local/tmp/standby.xml
+adb shell run-as $PKG cp /data/local/tmp/standby.xml shared_prefs/standby.xml
+adb shell am start -n $PKG/.MainActivity
+shot 16_night_mode 5
+
+# screen saver: charging + screen off -> StandBy should start by itself
+adb shell am force-stop $PKG
+adb shell run-as $PKG cp /data/local/tmp/standby.xml shared_prefs/standby.xml
+adb push scripts/test-prefs.xml /data/local/tmp/standby.xml
+adb shell chmod 644 /data/local/tmp/standby.xml
+adb shell run-as $PKG cp /data/local/tmp/standby.xml shared_prefs/standby.xml
 adb shell settings put secure screensaver_enabled 1
 adb shell settings put secure screensaver_components $PKG/.StandbyDream
-adb shell am start -n com.android.systemui/.Somnambulator || adb shell cmd dreams start-dreaming
-shot 18_screensaver 5
-adb shell dumpsys dreams | grep -iE "dream|standby" | head -20 > shots/dreams.txt
+adb shell settings put secure screensaver_activate_on_sleep 1
+adb shell settings put secure screensaver_activate_on_dock 1
+adb shell dumpsys battery set ac 1
+adb shell dumpsys battery set status 2
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+adb shell input keyevent KEYCODE_SLEEP
+sleep 6
+adb shell dumpsys dreams | head -30 > shots/dreams.txt
+shot 17_screensaver 1
+adb shell input keyevent KEYCODE_WAKEUP
+shot 18_after_wake 2
 
 # crash check
 adb logcat -d -b crash > shots/crash.txt
