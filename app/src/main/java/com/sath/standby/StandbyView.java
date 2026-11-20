@@ -4,6 +4,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.database.ContentObserver;
+import android.provider.CalendarContract;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
@@ -65,6 +67,17 @@ public final class StandbyView extends FrameLayout implements SensorEventListene
     };
 
     private final Runnable calChanged = this::invalidateCards;
+
+    private final Runnable calRefresh = () -> CalRepo.refresh(getContext());
+
+    // Reload as soon as the phone's calendar changes (sync, new event, first load).
+    private final ContentObserver calObserver = new ContentObserver(handler) {
+        @Override
+        public void onChange(boolean selfChange) {
+            handler.removeCallbacks(calRefresh);
+            handler.postDelayed(calRefresh, 1000);
+        }
+    };
 
     private final BroadcastReceiver battery = new BroadcastReceiver() {
         @Override
@@ -191,6 +204,11 @@ public final class StandbyView extends FrameLayout implements SensorEventListene
         if (light != null) sensors.registerListener(this, light, SensorManager.SENSOR_DELAY_NORMAL);
         CalRepo.listeners.add(calChanged);
         CalRepo.refresh(c);
+        handler.postDelayed(calRefresh, 3000);
+        try {
+            c.getContentResolver().registerContentObserver(CalendarContract.CONTENT_URI, true, calObserver);
+        } catch (Exception ignored) {
+        }
         lastCal = System.currentTimeMillis();
         nightState = -1;
         evalNight();
@@ -200,6 +218,11 @@ public final class StandbyView extends FrameLayout implements SensorEventListene
     public void stop() {
         running = false;
         handler.removeCallbacks(loop);
+        handler.removeCallbacks(calRefresh);
+        try {
+            getContext().getContentResolver().unregisterContentObserver(calObserver);
+        } catch (Exception ignored) {
+        }
         try {
             getContext().unregisterReceiver(battery);
         } catch (Exception ignored) {

@@ -57,7 +57,7 @@ shot 02_widgets 1
 swipe $(pct $W 250) $(pct $H 750) $(pct $W 250) $(pct $H 250)
 shot 03_timer
 # tap the "1m" preset, then Start
-tap $(pct $W 294) $(pct $H 265)
+tap $(pct $W 335) $(pct $H 250)
 tap $(pct $W 426) $(pct $H 830)
 shot 04_timer_running 3
 TIMER_STARTED=$(date +%s)
@@ -123,7 +123,7 @@ adb shell input keyevent KEYCODE_HOME
 sleep 2
 adb shell input keyevent KEYCODE_SLEEP
 sleep 6
-adb shell cmd dreams start-dreaming > shots/dream-cmd.txt 2>&1 || true
+adb root; sleep 3; adb shell cmd dreams start-dreaming > shots/dream-cmd.txt 2>&1 || true
 sleep 4
 adb shell dumpsys dreams | head -30 > shots/dreams.txt
 shot 17_screensaver 1
