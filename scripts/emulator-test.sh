@@ -4,9 +4,15 @@ set -x
 APK=app/build/outputs/apk/debug/app-debug.apk
 PKG=com.sath.standby
 mkdir -p shots
+# quiet the emulator's own popups
+adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell settings put global hide_error_dialogs 1
+adb shell input keyevent KEYCODE_HOME
+sleep 40
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
 adb logcat -c
 
-shot() { sleep "${2:-2}"; adb exec-out screencap -p > "shots/$1.png"; }
+shot() { sleep "${2:-2}"; adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1; adb exec-out screencap -p > "shots/$1.png"; }
 tap() { adb shell input tap "$1" "$2"; }
 swipe() { adb shell input swipe "$1" "$2" "$3" "$4" 300; }
 pct() { echo $(( $1 * $2 / 1000 )); }   # pct SIZE PERMILLE
@@ -117,6 +123,8 @@ adb shell input keyevent KEYCODE_HOME
 sleep 2
 adb shell input keyevent KEYCODE_SLEEP
 sleep 6
+adb shell cmd dreams start-dreaming > shots/dream-cmd.txt 2>&1 || true
+sleep 4
 adb shell dumpsys dreams | head -30 > shots/dreams.txt
 shot 17_screensaver 1
 adb shell input keyevent KEYCODE_WAKEUP
