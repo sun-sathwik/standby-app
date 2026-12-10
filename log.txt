@@ -1,0 +1,200 @@
+12-10 14:20:26.332  1053  1053 D MediaPlayerList: onActiveSessionsChanged: controller: com.sath.aura
+12-10 14:20:26.378  1053  1053 D MediaPlayerList: onActiveSessionsChanged: controller: com.sath.aura
+12-10 14:20:26.908   861   861 D MediaResumeListener: Checking for service component for com.sath.aura
+12-10 14:20:27.444   530  2226 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:20:27.480   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:20:32.664   530  5920 E ActivityManager: ANR in com.sath.aura (com.sath.aura/.MainActivity)
+12-10 14:20:32.664   530  5920 E ActivityManager: Reason: Input dispatching timed out (b6353af com.sath.aura/com.sath.aura.MainActivity (server) is not responding. Waited 5004ms for FocusEvent(hasFocus=true))
+12-10 14:20:32.664   530  5920 E ActivityManager: Parent: com.sath.aura/.MainActivity
+12-10 14:20:32.664   530  5920 E ActivityManager:   20% 5721/com.sath.aura: 3.1% user + 17% kernel / faults: 4570 minor 90 major
+12-10 14:20:32.664   530  5920 E ActivityManager:   7.8% 5721/com.sath.aura: 5.2% user + 2.6% kernel / faults: 488 minor 31 major
+12-10 14:20:32.678   530  5920 D ActivityManager: Completed ANR of com.sath.aura in 9048ms, latency 1ms
+12-10 14:20:32.682   530   555 W ActivityTaskManager:   Force finishing activity com.sath.aura/.MainActivity
+12-10 14:20:32.688   530   555 I ActivityManager: Killing 5721:com.sath.aura/u0a192 (adj 0): user request after error
+12-10 14:20:32.963   530   849 I WindowManager: WIN DEATH: Window{b6353af u0 com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:20:32.965   530   609 I MediaSessionStack: removeSession | record: com.sath.aura/Aura (userId=0)
+12-10 14:20:32.975   530   610 I ImeTracker: com.sath.aura:b3dd5984: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-10 14:20:32.975  1053  1053 W AudioMediaPlayerWrapper: The session was destroyed com.sath.aura
+12-10 14:20:32.975  1053  1053 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.sath.aura
+12-10 14:20:32.976  1053  1053 W AudioMediaPlayerWrapper: The session was destroyed com.sath.aura
+12-10 14:20:32.976  1053  1053 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.sath.aura
+12-10 14:20:32.976   530   610 I ImeTracker: com.sath.aura:b3dd5984: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-10 14:20:32.977   530   849 W InputManager-JNI: Input channel object 'b6353af com.sath.aura/com.sath.aura.MainActivity (client)' was disposed without first being removed with the input manager!
+12-10 14:20:33.089   530   558 W WindowManager: Failed to deliver inset control state change to w=Window{b6353af u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:20:33.183   530   557 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{c34cca u0 com.sath.aura/.MainActivity t10 f} isExiting}
+12-10 14:20:33.916   530   554 V WindowManager:     info={id=23 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b233e61 Task{ea894b #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x3304b77 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{4a6ee0f Task{2c96e3b #10 type=standard A=10192:com.sath.aura}}} m=CLOSE f=NONE leash=Surface(name=Task=10)/@0xe0969b3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ee98ef6 token=android.os.Binder@89edf91})/@0x64d4a55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-10 14:20:34.079   530   558 W WindowManager: Failed to deliver inset control state change to w=Window{b6353af u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:20:34.810   530  2391 W WindowManager: Exception thrown during dispatchAppVisibility Window{b6353af u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:20:38.879   530  1941 V SplashScreenExceptionList: SplashScreen checking exception for package com.sath.aura (target sdk:35) -> false
+12-10 14:20:38.920   530  1941 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 14:20:38.920   861   897 V WindowManagerShell: Transition requested: android.os.BinderProxy@939424c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.sath.aura/.MainActivity } baseActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} topActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} origActivity=null realActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} numActivities=1 lastActiveTime=251964 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@25c9295} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{a51ffaa com.sath.aura.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-10 14:20:39.040   530  2391 D CoreBackPreview: Window{f05f46 u0 Splash Screen com.sath.aura}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@60f4634, mPriority=0, mIsAnimationCallback=false}
+12-10 14:20:39.284   530   565 I ActivityManager: Start proc 6249:com.sath.aura/u0a192 for next-top-activity {com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:20:39.352  6249  6249 I com.sath.aura: Late-enabling -Xcheck:jni
+12-10 14:20:39.439  6249  6249 I com.sath.aura: Using CollectorTypeCC GC.
+12-10 14:20:39.442  6249  6249 W com.sath.aura: Unexpected CPU variant for x86: x86_64.
+12-10 14:20:39.442  6249  6249 W com.sath.aura: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-10 14:20:39.466   530   554 V WindowManager: Sent Transition #24 createdAt=12-10 14:20:38.729 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.sath.aura/.MainActivity } baseActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} topActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} origActivity=null realActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} numActivities=1 lastActiveTime=251964 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{2764df7 Task{a1e3be9 #11 type=standard A=10192:com.sath.aura}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{c2aa464 com.sath.aura.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-10 14:20:39.466   530   554 V WindowManager:     info={id=24 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{2764df7 Task{a1e3be9 #11 type=standard A=10192:com.sath.aura}}} m=OPEN f=NONE leash=Surface(name=Task=11)/@0x84b1b1b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{b233e61 Task{ea894b #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x3304b77 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-10 14:20:40.637  6249  6249 W ziparchive: Unable to open '/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.dm': No such file or directory
+12-10 14:20:40.637  6249  6249 W ziparchive: Unable to open '/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.dm': No such file or directory
+12-10 14:20:40.804  6249  6249 D nativeloader: Configuring clns-6 for other apk /data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.sath.aura
+12-10 14:20:40.959  6249  6249 V GraphicsEnvironment: ANGLE GameManagerService for com.sath.aura: false
+12-10 14:20:40.959  6249  6249 V GraphicsEnvironment: com.sath.aura is not listed in per-application setting
+12-10 14:20:43.653   530  1883 D CoreBackPreview: Window{59bde49 u0 com.sath.aura/com.sath.aura.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@39cad1a, mPriority=0, mIsAnimationCallback=false}
+12-10 14:20:44.888   530   554 W ziparchive: Unable to open '/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.dm': No such file or directory
+12-10 14:20:44.914   530   554 I ActivityTaskManager: Displayed com.sath.aura/.MainActivity for user 0: +6s155ms
+12-10 14:20:45.691   530  1943 D CoreBackPreview: Window{f05f46 u0 Splash Screen com.sath.aura EXITING}: Setting back callback null
+12-10 14:20:45.691   530  2486 W InputManager-JNI: Input channel object 'f05f46 Splash Screen com.sath.aura (client)' was disposed without first being removed with the input manager!
+12-10 14:20:46.183   530   641 W InputDispatcher: Dispatching key to 59bde49 com.sath.aura/com.sath.aura.MainActivity even though there are other unprocessed events
+12-10 14:20:47.583   530   587 I AppsFilter: interaction: PackageSetting{ddfe900 com.sath.aura/10192} -> PackageSetting{79405b7 com.google.android.contacts/10153} BLOCKED
+12-10 14:20:49.897   530   641 W InputDispatcher: Window 59bde49 com.sath.aura/com.sath.aura.MainActivity (server) is unresponsive: 59bde49 com.sath.aura/com.sath.aura.MainActivity (server) is not responding. Waited 5002ms for FocusEvent(hasFocus=true)
+12-10 14:20:49.898   530   641 W InputDispatcher: Canceling events for 59bde49 com.sath.aura/com.sath.aura.MainActivity (server) because it is unresponsive
+12-10 14:20:49.900   530   641 I WindowManager: ANR in Window{59bde49 u0 com.sath.aura/com.sath.aura.MainActivity}. Reason:Input dispatching timed out (59bde49 com.sath.aura/com.sath.aura.MainActivity (server) is not responding. Waited 5002ms for FocusEvent(hasFocus=true))
+12-10 14:20:49.913  6249  6253 I com.sath.aura: Thread[4,tid=6253,WaitingInMainSignalCatcherLoop,Thread*=0x75e819a9f2c0,peer=0x12c803e0,"Signal Catcher"]: reacting to signal 3
+12-10 14:20:49.913  6249  6253 I com.sath.aura: 
+12-10 14:20:50.412  6249  6253 I com.sath.aura: Wrote stack traces to tombstoned
+12-10 14:20:51.614   530   641 I InputDispatcher: 59bde49 com.sath.aura/com.sath.aura.MainActivity (server) spent 6720ms processing FocusEvent(hasFocus=true)
+12-10 14:20:51.641   530  1883 I ImeTracker: com.sath.aura:2a513680: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-10 14:20:51.641   530  1883 I ImeTracker: com.sath.aura:2a513680: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-10 14:20:51.661   530   641 I InputDispatcher: 59bde49 com.sath.aura/com.sath.aura.MainActivity (server) spent 5477ms processing KeyEvent(deviceId=-1, eventTime=258731000000, source=UNKNOWN, displayId=-1, action=DOWN, flags=0x00000000, keyCode=BACK(4), scanCode=0, metaState=0x00000000, repeatCount=0), policyFlags=0x6b000000
+12-10 14:20:51.667  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.sath.aura fieldId=0 fieldName=null extras=null}, false)
+12-10 14:20:51.970   530  2654 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:20:52.115  6249  6257 I com.sath.aura: NativeAlloc concurrent copying GC freed 20649(1141KB) AllocSpace objects, 20(400KB) LOS objects, 49% free, 2696KB/5393KB, paused 24us,8us total 406.677ms
+12-10 14:20:52.152   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:20:58.102   530  6393 E ActivityManager: ANR in com.sath.aura (com.sath.aura/.MainActivity)
+12-10 14:20:58.102   530  6393 E ActivityManager: Reason: Input dispatching timed out (59bde49 com.sath.aura/com.sath.aura.MainActivity (server) is not responding. Waited 5002ms for FocusEvent(hasFocus=true))
+12-10 14:20:58.102   530  6393 E ActivityManager: Parent: com.sath.aura/.MainActivity
+12-10 14:20:58.102   530  6393 E ActivityManager:   27% 6249/com.sath.aura: 2.4% user + 25% kernel / faults: 3325 minor 44 major
+12-10 14:20:58.102   530  6393 E ActivityManager:   65% 6249/com.sath.aura: 4% user + 61% kernel / faults: 386 minor 5 major
+12-10 14:20:58.105   530  6393 D ActivityManager: Completed ANR of com.sath.aura in 8204ms, latency 0ms
+12-10 14:20:58.116   530   555 W ActivityTaskManager:   Force finishing activity com.sath.aura/.MainActivity
+12-10 14:20:58.150   530   555 I ActivityManager: Killing 6249:com.sath.aura/u0a192 (adj 0): user request after error
+12-10 14:20:58.257   530  2654 I ImeTracker: com.sath.aura:1a4233ca: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-10 14:20:58.316   530  2654 I ImeTracker: com.sath.aura:1a4233ca: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-10 14:20:58.347   530   587 I AppsFilter: interaction: PackageSetting{ddfe900 com.sath.aura/10192} -> PackageSetting{81b245d com.google.android.contacts/10153} BLOCKED
+12-10 14:20:58.365   530  1942 I WindowManager: WIN DEATH: Window{59bde49 u0 com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:20:58.365   530  1942 W InputManager-JNI: Input channel object '59bde49 com.sath.aura/com.sath.aura.MainActivity (client)' was disposed without first being removed with the input manager!
+12-10 14:20:58.457   530   558 W WindowManager: Failed to deliver inset control state change to w=Window{59bde49 u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:20:59.036   530   554 V WindowManager:     info={id=26 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b233e61 Task{ea894b #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x3304b77 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{2764df7 Task{a1e3be9 #11 type=standard A=10192:com.sath.aura}}} m=CLOSE f=NONE leash=Surface(name=Task=11)/@0x84b1b1b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ee98ef6 token=android.os.Binder@89edf91})/@0x64d4a55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-10 14:20:59.433   530   557 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{4c52c70 u0 com.sath.aura/.MainActivity t11 f} isExiting}
+12-10 14:20:59.821   530   558 W WindowManager: Failed to deliver inset control state change to w=Window{59bde49 u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:20:59.976   530  1942 W WindowManager: Exception thrown during dispatchAppVisibility Window{59bde49 u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:21:00.770   530  1942 V SplashScreenExceptionList: SplashScreen checking exception for package com.sath.aura (target sdk:35) -> false
+12-10 14:21:00.798   861   897 V WindowManagerShell: Transition requested: android.os.BinderProxy@9e17ab3 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.sath.aura/.MainActivity } baseActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} topActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} origActivity=null realActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} numActivities=1 lastActiveTime=273851 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1d5f870} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{6d17e9 com.sath.aura.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-10 14:21:00.799   530  1942 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 14:21:00.815   530   549 D CoreBackPreview: Window{9dea8ae u0 Splash Screen com.sath.aura}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bc3f1dc, mPriority=0, mIsAnimationCallback=false}
+12-10 14:21:01.652   530   554 V WindowManager: Sent Transition #27 createdAt=12-10 14:21:00.742 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.sath.aura/.MainActivity } baseActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} topActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} origActivity=null realActivity=ComponentInfo{com.sath.aura/com.sath.aura.MainActivity} numActivities=1 lastActiveTime=273851 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{544dfbc Task{26c7df3 #12 type=standard A=10192:com.sath.aura}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{1e6bb45 com.sath.aura.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-10 14:21:01.652   530   554 V WindowManager:     info={id=27 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{544dfbc Task{26c7df3 #12 type=standard A=10192:com.sath.aura}}} m=OPEN f=NONE leash=Surface(name=Task=12)/@0xd1bab8e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{b233e61 Task{ea894b #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x3304b77 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-10 14:21:02.430   530   565 I ActivityManager: Start proc 6458:com.sath.aura/u0a192 for next-top-activity {com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:03.145  6458  6458 I com.sath.aura: Late-enabling -Xcheck:jni
+12-10 14:21:03.226  6458  6458 I com.sath.aura: Using CollectorTypeCC GC.
+12-10 14:21:03.230  6458  6458 W com.sath.aura: Unexpected CPU variant for x86: x86_64.
+12-10 14:21:03.230  6458  6458 W com.sath.aura: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-10 14:21:04.187  6458  6458 W ziparchive: Unable to open '/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.dm': No such file or directory
+12-10 14:21:04.187  6458  6458 W ziparchive: Unable to open '/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.dm': No such file or directory
+12-10 14:21:04.214  6458  6458 D nativeloader: Configuring clns-6 for other apk /data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.sath.aura
+12-10 14:21:04.421  6458  6458 V GraphicsEnvironment: ANGLE GameManagerService for com.sath.aura: false
+12-10 14:21:04.421  6458  6458 V GraphicsEnvironment: com.sath.aura is not listed in per-application setting
+12-10 14:21:05.738   530   986 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:05.742   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:06.335   530  1939 D CoreBackPreview: Window{1785b77 u0 com.sath.aura/com.sath.aura.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5dd1c05, mPriority=0, mIsAnimationCallback=false}
+12-10 14:21:07.566   530   554 W ziparchive: Unable to open '/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.dm': No such file or directory
+12-10 14:21:07.572   530   554 I ActivityTaskManager: Displayed com.sath.aura/.MainActivity for user 0: +6s828ms
+12-10 14:21:08.306   530  1940 W InputManager-JNI: Input channel object '9dea8ae Splash Screen com.sath.aura (client)' was disposed without first being removed with the input manager!
+12-10 14:21:08.327   530   986 D CoreBackPreview: Window{9dea8ae u0 Splash Screen com.sath.aura EXITING}: Setting back callback null
+12-10 14:21:09.816   530   986 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:09.836   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:12.588   530   641 W InputDispatcher: Window 1785b77 com.sath.aura/com.sath.aura.MainActivity (server) is unresponsive: 1785b77 com.sath.aura/com.sath.aura.MainActivity (server) is not responding. Waited 5004ms for FocusEvent(hasFocus=true)
+12-10 14:21:12.588   530   641 W InputDispatcher: Canceling events for 1785b77 com.sath.aura/com.sath.aura.MainActivity (server) because it is unresponsive
+12-10 14:21:12.594   530   641 I WindowManager: ANR in Window{1785b77 u0 com.sath.aura/com.sath.aura.MainActivity}. Reason:Input dispatching timed out (1785b77 com.sath.aura/com.sath.aura.MainActivity (server) is not responding. Waited 5004ms for FocusEvent(hasFocus=true))
+12-10 14:21:12.619  6458  6464 I com.sath.aura: Thread[4,tid=6464,WaitingInMainSignalCatcherLoop,Thread*=0x75e819a9f2c0,peer=0x12c803e0,"Signal Catcher"]: reacting to signal 3
+12-10 14:21:12.620  6458  6464 I com.sath.aura: 
+12-10 14:21:12.960   530  2486 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:12.971   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:13.106  6458  6464 I com.sath.aura: Wrote stack traces to tombstoned
+12-10 14:21:14.224   530   641 I InputDispatcher: 1785b77 com.sath.aura/com.sath.aura.MainActivity (server) spent 6637ms processing FocusEvent(hasFocus=true)
+12-10 14:21:14.938   530  1943 I ImeTracker: com.sath.aura:d872967b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-10 14:21:14.945   530  1943 I ImeTracker: com.sath.aura:d872967b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-10 14:21:14.972  6458  6468 I com.sath.aura: NativeAlloc concurrent copying GC freed 23657(1265KB) AllocSpace objects, 30(600KB) LOS objects, 49% free, 2905KB/5811KB, paused 2.836ms,8us total 683.699ms
+12-10 14:21:15.791  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.sath.aura fieldId=0 fieldName=null extras=null}, false)
+12-10 14:21:18.513   530  6543 E ActivityManager: ANR in com.sath.aura (com.sath.aura/.MainActivity)
+12-10 14:21:18.513   530  6543 E ActivityManager: Reason: Input dispatching timed out (1785b77 com.sath.aura/com.sath.aura.MainActivity (server) is not responding. Waited 5004ms for FocusEvent(hasFocus=true))
+12-10 14:21:18.513   530  6543 E ActivityManager: Parent: com.sath.aura/.MainActivity
+12-10 14:21:18.513   530  6543 E ActivityManager:   26% 6458/com.sath.aura: 4% user + 22% kernel / faults: 2746 minor
+12-10 14:21:18.513   530  6543 E ActivityManager:   54% 6458/com.sath.aura: 5.3% user + 49% kernel / faults: 725 minor
+12-10 14:21:18.521   530  6543 D ActivityManager: Completed ANR of com.sath.aura in 5910ms, latency 15ms
+12-10 14:21:18.650   530   555 W ActivityTaskManager:   Force finishing activity com.sath.aura/.MainActivity
+12-10 14:21:18.927   530   555 I ActivityManager: Killing 6458:com.sath.aura/u0a192 (adj 0): user request after error
+12-10 14:21:19.010   530  2734 I WindowManager: WIN DEATH: Window{1785b77 u0 com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:19.019   530  2738 I ImeTracker: com.sath.aura:e6b4179c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-10 14:21:19.024   530  2738 I ImeTracker: com.sath.aura:e6b4179c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-10 14:21:19.025   530  2734 W InputManager-JNI: Input channel object '1785b77 com.sath.aura/com.sath.aura.MainActivity (client)' was disposed without first being removed with the input manager!
+12-10 14:21:19.126   530  1939 W WindowManager: Failed to deliver inset control state change to w=Window{1785b77 u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:21:19.167   530   557 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{77e6862 u0 com.sath.aura/.MainActivity t12 f} isExiting}
+12-10 14:21:19.578   530  2738 V SplashScreenExceptionList: SplashScreen checking exception for package com.sath.aura (target sdk:35) -> false
+12-10 14:21:19.582   530  2738 I ActivityTaskManager: Add Task{26c7df3 #12 type=standard A=10192:com.sath.aura} to hidden list because adding Task{2164e16 #13 type=standard A=10192:com.sath.aura}
+12-10 14:21:19.629   530  2738 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 14:21:19.735   530   565 I ActivityManager: Start proc 6577:com.sath.aura/u0a192 for next-top-activity {com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:19.736   530  1793 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:19.740   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:19.741   530  2734 D CoreBackPreview: Window{48bee8f u0 Splash Screen com.sath.aura}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6162bb4, mPriority=0, mIsAnimationCallback=false}
+12-10 14:21:19.808  6577  6577 I com.sath.aura: Late-enabling -Xcheck:jni
+12-10 14:21:19.869  6577  6577 I com.sath.aura: Using CollectorTypeCC GC.
+12-10 14:21:19.870  6577  6577 W com.sath.aura: Unexpected CPU variant for x86: x86_64.
+12-10 14:21:19.870  6577  6577 W com.sath.aura: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-10 14:21:20.138   530   558 W WindowManager: Failed to deliver inset control state change to w=Window{1785b77 u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:21:20.171   530   554 V WindowManager:     info={id=31 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9768f76 Task{2164e16 #13 type=standard A=10192:com.sath.aura}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=13)/@0xca4e9b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{544dfbc Task{26c7df3 #12 type=standard A=10192:com.sath.aura}}} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xd1bab8e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ee98ef6 token=android.os.Binder@89edf91})/@0x64d4a55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-10 14:21:20.178  6577  6577 W ziparchive: Unable to open '/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.dm': No such file or directory
+12-10 14:21:20.178  6577  6577 W ziparchive: Unable to open '/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.dm': No such file or directory
+12-10 14:21:20.189  6577  6577 D nativeloader: Configuring clns-6 for other apk /data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.sath.aura
+12-10 14:21:20.304  6577  6577 V GraphicsEnvironment: ANGLE GameManagerService for com.sath.aura: false
+12-10 14:21:20.304  6577  6577 V GraphicsEnvironment: com.sath.aura is not listed in per-application setting
+12-10 14:21:20.880   530  2734 W WindowManager: Exception thrown during dispatchAppVisibility Window{1785b77 u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:21:20.885   530  2734 W WindowManager: Failed to deliver inset control state change to w=Window{1785b77 u0 com.sath.aura/com.sath.aura.MainActivity EXITING}
+12-10 14:21:23.120   530  2734 D CoreBackPreview: Window{11b367b u0 com.sath.aura/com.sath.aura.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4d42a44, mPriority=0, mIsAnimationCallback=false}
+12-10 14:21:23.608   530  1919 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:23.655   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:23.746   530  1919 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:23.771   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:24.333   530   554 W ziparchive: Unable to open '/data/app/~~yafcuDkb2vtWOCQUKFVPzg==/com.sath.aura-2MHmVinsIDvFLvZypRNoDA==/base.dm': No such file or directory
+12-10 14:21:24.334   530   554 I ActivityTaskManager: Displayed com.sath.aura/.MainActivity for user 0: +5s141ms
+12-10 14:21:25.039   530  2734 D CoreBackPreview: Window{48bee8f u0 Splash Screen com.sath.aura EXITING}: Setting back callback null
+12-10 14:21:25.039   530  3205 W InputManager-JNI: Input channel object '48bee8f Splash Screen com.sath.aura (client)' was disposed without first being removed with the input manager!
+12-10 14:21:26.773   530  3205 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:26.776   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:29.136   530   641 I InputDispatcher: 11b367b com.sath.aura/com.sath.aura.MainActivity (server) spent 4783ms processing FocusEvent(hasFocus=true)
+12-10 14:21:29.620   530  2485 I ImeTracker: com.sath.aura:d322adb5: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-10 14:21:29.620   530  2485 I ImeTracker: com.sath.aura:d322adb5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-10 14:21:29.649  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.sath.aura fieldId=0 fieldName=null extras=null}, false)
+12-10 14:21:30.357  6577  6589 I com.sath.aura: NativeAlloc concurrent copying GC freed 22954(1263KB) AllocSpace objects, 27(540KB) LOS objects, 49% free, 2823KB/5647KB, paused 668us,6us total 339.753ms
+12-10 14:21:34.302   530  2734 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:34.304   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:41.141   530   548 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:41.145   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:41.263   530   548 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:41.286   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:21:48.207   530  2654 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:21:48.212   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:22:01.848   530  2738 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:22:01.857   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:22:02.172   530  1028 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:22:02.173   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:22:03.164  6577  6577 I ActivityThread: Schedule relaunch activity: com.sath.aura.MainActivity
+12-10 14:22:03.741   530  2671 D CoreBackPreview: Window{11b367b u0 com.sath.aura/com.sath.aura.MainActivity}: Setting back callback null
+12-10 14:22:05.111   530  1028 I WindowManager: finishDrawing of relaunch: Window{11b367b u0 com.sath.aura/com.sath.aura.MainActivity} 1664ms
+12-10 14:22:10.037   530  2485 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:22:10.089   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:22:16.066   530  3205 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:22:16.086   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:22:21.251   530  3205 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:22:21.268   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:22:27.325   530  2076 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:22:27.350   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:22:34.405   530  2489 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sath.aura/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-10 14:22:34.410   861   897 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.sath.aura/com.sath.aura.MainActivity}
+12-10 14:22:34.725  6577  6577 I ActivityThread: Schedule relaunch activity: com.sath.aura.MainActivity
+12-10 14:22:34.969  6577  6589 I com.sath.aura: Background young concurrent copying GC freed 31664(1470KB) AllocSpace objects, 8(288KB) LOS objects, 32% free, 3839KB/5647KB, paused 41us,9us total 250.106ms
+12-10 14:22:36.209   530  2489 I WindowManager: finishDrawing of relaunch: Window{11b367b u0 com.sath.aura/com.sath.aura.MainActivity} 1417ms
+12-10 14:22:40.644   530   557 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{ad8a731 u0 com.sath.aura/.MainActivity t13}
+12-10 14:22:41.710   530   554 V WindowManager:     info={id=46 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b233e61 Task{ea894b #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x3304b77 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{9768f76 Task{2164e16 #13 type=standard A=10192:com.sath.aura}}} m=TO_BACK f=NONE leash=Surface(name=Task=13)/@0xca4e9b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ee98ef6 token=android.os.Binder@89edf91})/@0x64d4a55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
