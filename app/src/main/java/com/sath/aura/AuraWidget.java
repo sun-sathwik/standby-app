@@ -80,6 +80,13 @@ public class AuraWidget extends AppWidgetProvider {
     }
 
     /** For the in-app preview: what a widget of this layout shows right now. */
+    /** Sets the current cover from art already loaded by the app. */
+    static void useArt(Song s, Bitmap b) {
+        if (s == null) return;
+        artFor = s.id;
+        art = rounded(b != null ? b : coverFor(s), 28);
+    }
+
     static RemoteViews preview(Context c, int layout) {
         Player p = Player.get(c);
         boolean glass = U.GLASS;

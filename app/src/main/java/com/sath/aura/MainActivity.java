@@ -1955,12 +1955,18 @@ public class MainActivity extends Activity {
 
     /** Live previews of each widget with a button that pins it to the home screen. */
     void widgetSheet() {
+        Song cur = pl.cur();
+        if (cur != null && !widgetArtReady) {
+            Art.load(cur, 400, bm -> { AuraWidget.useArt(cur, bm); widgetArtReady = true; widgetSheet(); });
+            return;
+        }
+        widgetArtReady = false;
         LinearLayout b = showSheet("Widgets");
         note(b, "Add one straight to your home screen, or long-press your home screen, tap Widgets and find Aura. Resize Now playing to switch between small, wide and large.")
                 .setPadding(dp(20), 0, dp(20), dp(6));
         Object[][] ws = {
-                {"Now playing · wide", R.layout.widget_wide, 110, false},
-                {"Now playing · large", R.layout.widget_large, 330, false},
+                {"Now playing · wide", R.layout.widget_wide, 140, false},
+                {"Now playing · large", R.layout.widget_large, 380, false},
                 {"Now playing · small", R.layout.widget_small, 160, false},
                 {"Quick play", R.layout.widget_quick, 64, true}};
         for (Object[] w : ws) {
@@ -1990,6 +1996,8 @@ public class MainActivity extends Activity {
             b.addView(holder, U.lpm(MP, WC, dp(16), 0, dp(16), 0));
         }
     }
+
+    boolean widgetArtReady;
 
     void pinWidget(boolean quick) {
         android.appwidget.AppWidgetManager m = getSystemService(android.appwidget.AppWidgetManager.class);
