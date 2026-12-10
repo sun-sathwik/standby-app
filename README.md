@@ -8,6 +8,7 @@ A music player for Android with a liquid-glass look. Your songs live on your pho
 - Search across songs, artists, albums and playlists, with recent searches and browse tiles.
 - Your Library: playlists, albums, artists, songs, downloaded; filters, sorting and pinning.
 - Liked Songs, playlists (create, rename, add, remove, reorder, delete).
+- Home-screen widgets: Now playing (small, wide, large) and a Quick play strip. Settings → Home-screen widgets adds them for you.
 - Two themes in Settings: Liquid glass and Classic dark.
 - Full-screen player: swipe the cover to skip, double-tap to like, shuffle, repeat one/all, queue, playback speed, sleep timer, equalizer.
 - Lyrics: add a time-synced .lrc file and they scroll with the song.

@@ -102,6 +102,11 @@ adb shell input keyevent KEYCODE_BACK
 go --ei tab 0
 go --es open "'mix:Lumen Coast'"
 shot 20_mix 2
+go --es sheet widgets
+shot 21a_widgets 3
+adb shell input swipe 540 1900 540 600 400
+shot 21b_widgets_more 2
+adb shell input keyevent KEYCODE_BACK
 # ---- classic theme
 go --ei tab 0
 go --es theme classic
@@ -112,6 +117,9 @@ go --ei tab 2
 shot 24_classic_library 2
 go --es sheet settings
 shot 25_classic_settings 2
+adb shell input keyevent KEYCODE_BACK
+go --es sheet widgets
+shot 26_classic_widgets 3
 adb shell input keyevent KEYCODE_BACK
 go --es theme glass
 adb shell cmd statusbar expand-notifications

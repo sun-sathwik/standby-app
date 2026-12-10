@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/w_glass" android:padding="8dp">
+    <ImageView android:id="@+id/w_art" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="centerCrop" android:contentDescription="Album art" />
+    <ImageView android:id="@+id/w_play" android:layout_width="44dp" android:layout_height="44dp"
+        android:layout_gravity="bottom|end" android:layout_margin="6dp" android:padding="12dp"
+        android:background="@drawable/w_btn" android:src="@drawable/n_play_dark" android:contentDescription="Play or pause" />
+</FrameLayout>

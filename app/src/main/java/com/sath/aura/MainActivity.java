@@ -166,6 +166,7 @@ public class MainActivity extends Activity {
             boolean g = !theme.equals("classic");
             if (g != U.GLASS) {
                 getSharedPreferences("ui", MODE_PRIVATE).edit().putBoolean(THEME_KEY, g).commit();
+                AuraWidget.push(this, true);
                 recreate();
                 return;
             }
@@ -195,6 +196,7 @@ public class MainActivity extends Activity {
                 else if (sheet.equals("song") && pl.cur() != null) songMenu(pl.cur(), null, pl.queue);
                 else if (sheet.equals("scan")) askScan();
                 else if (sheet.equals("lyrics")) openLyrics();
+                else if (sheet.equals("widgets")) widgetSheet();
             }, 300);
         }
         if (i.getBooleanExtra("nowPlaying", false)) { U.MAIN.postDelayed(this::openNp, 200); i.removeExtra("nowPlaying"); return; }
@@ -1942,12 +1944,60 @@ public class MainActivity extends Activity {
         TextView s = U.text(this, "More", 14, DIM, U.MED);
         s.setPadding(dp(20), dp(18), dp(20), dp(2));
         b.addView(s);
+        item(b, Ic.LIB, "Home-screen widgets", this::widgetSheet);
         item(b, Ic.TIMER, sleepLabel(), this::sleepSheet);
         item(b, Ic.PHONE, "Find songs on this phone", this::askScan);
         item(b, Ic.UPLOAD, "Upload song files", this::pickFiles);
         item(b, Ic.CLOCK, "Clear search history", () -> { lib.searches.clear(); lib.save(); toast("Search history cleared"); });
         note(b, "Aura keeps your music on this phone. " + U.plural(lib.songs.size(), "song") + " · " + U.plural(lib.playlists.size(), "playlist") + ".")
                 .setPadding(dp(20), dp(14), dp(20), 0);
+    }
+
+    /** Live previews of each widget with a button that pins it to the home screen. */
+    void widgetSheet() {
+        LinearLayout b = showSheet("Widgets");
+        note(b, "Add one straight to your home screen, or long-press your home screen, tap Widgets and find Aura. Resize Now playing to switch between small, wide and large.")
+                .setPadding(dp(20), 0, dp(20), dp(6));
+        Object[][] ws = {
+                {"Now playing · wide", R.layout.widget_wide, 110, false},
+                {"Now playing · large", R.layout.widget_large, 330, false},
+                {"Now playing · small", R.layout.widget_small, 160, false},
+                {"Quick play", R.layout.widget_quick, 64, true}};
+        for (Object[] w : ws) {
+            final boolean quick = (Boolean) w[3];
+            LinearLayout row = U.row(this);
+            row.setPadding(dp(20), dp(16), dp(14), dp(8));
+            row.addView(U.text(this, (String) w[0], 15, INK, U.BOLD), U.lp(0, WC, 1));
+            TextView add = U.text(this, "Add to home screen", 13.5f, accent, U.MED);
+            add.setPadding(dp(10), dp(6), dp(6), dp(6));
+            add.setOnClickListener(v -> pinWidget(quick));
+            row.addView(add);
+            b.addView(row);
+            FrameLayout holder = new FrameLayout(this);
+            int layout = (Integer) w[1];
+            int h = (Integer) w[2];
+            int width = layout == R.layout.widget_small ? dp(h) : layout == R.layout.widget_large ? dp(300) : MP;
+            try {
+                View v = AuraWidget.preview(this, layout).apply(this, holder);
+                holder.addView(v, new FrameLayout.LayoutParams(width, dp(h), Gravity.CENTER_HORIZONTAL));
+            } catch (Exception e) {
+                holder.addView(U.text(this, "Preview unavailable", 13, DIM, U.REG));
+            }
+            // a hint of wallpaper behind, so the glass reads the way it will on the home screen
+            holder.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFF2B5876, 0xFF4E4376, 0xFF8E2DE2}));
+            holder.setPadding(dp(12), dp(12), dp(12), dp(12));
+            U.round(holder, dp(18));
+            b.addView(holder, U.lpm(MP, WC, dp(16), 0, dp(16), 0));
+        }
+    }
+
+    void pinWidget(boolean quick) {
+        android.appwidget.AppWidgetManager m = getSystemService(android.appwidget.AppWidgetManager.class);
+        android.content.ComponentName cn = new android.content.ComponentName(this, quick ? AuraWidget.Quick.class : AuraWidget.class);
+        if (m != null && m.isRequestPinAppWidgetSupported()) {
+            m.requestPinAppWidget(cn, null, null);
+            closeSheet();
+        } else toast("Long-press your home screen, tap Widgets, then find Aura.");
     }
 
     /** A small preview of each theme; tapping one switches the whole app. */
@@ -1993,7 +2043,8 @@ public class MainActivity extends Activity {
         c.addView(t, U.lp(MP, WC));
         c.setOnClickListener(v -> {
             if (U.GLASS == glass) return;
-            getSharedPreferences("ui", MODE_PRIVATE).edit().putBoolean(THEME_KEY, glass).apply();
+            getSharedPreferences("ui", MODE_PRIVATE).edit().putBoolean(THEME_KEY, glass).commit();
+            AuraWidget.push(this, true);
             closeSheet();
             U.MAIN.postDelayed(this::recreate, 260);
         });

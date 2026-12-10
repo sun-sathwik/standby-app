@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Aura</string>
+    <string name="w_now">Now playing</string>
+    <string name="w_now_desc">Album art and controls. Resize it: small, wide or large.</string>
+    <string name="w_quick">Quick play</string>
+    <string name="w_quick_desc">Liked Songs, Shuffle and Add music in one strip.</string>
 </resources>

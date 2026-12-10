@@ -60,17 +60,36 @@ public class PlaybackService extends Service {
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         Player p = Player.get(this);
+        Library lib = Library.get(this);
+        if (p.cur() == null) p.restore();
         String a = intent == null ? null : intent.getAction();
         if ("prev".equals(a)) p.prev();
-        else if ("toggle".equals(a)) p.toggle();
+        else if ("toggle".equals(a)) { if (p.cur() == null) shuffle(lib.songs, "Your Library"); else p.toggle(); }
+        else if ("shuffleLiked".equals(a)) {
+            java.util.List<Song> liked = lib.liked();
+            if (liked.isEmpty()) shuffle(lib.songs, "Your Library"); else shuffle(liked, "Liked Songs");
+        }
+        else if ("shuffleAll".equals(a)) shuffle(lib.songs, "Your Library");
         else if ("next".equals(a)) p.next(false);
         else if ("like".equals(a)) { Song s = p.cur(); if (s != null) { Library.get(this).like(s, !s.liked); p.fire(); } }
         else if ("close".equals(a)) { p.stop(); stopForeground(STOP_FOREGROUND_REMOVE); foreground = false; stopSelf(); return START_NOT_STICKY; }
         // A started foreground service must show its notification right away.
         Notification n = build(p);
-        if (n != null) goForeground(n);
-        update();
+        if (n != null) { goForeground(n); update(); return START_NOT_STICKY; }
+        // Nothing to play (empty library): satisfy Android's foreground rule, then open Aura so they can add music.
+        goForeground(new Notification.Builder(this, "play").setSmallIcon(R.drawable.n_small).setContentTitle("Aura").build());
+        stopForeground(STOP_FOREGROUND_REMOVE);
+        foreground = false;
+        try {
+            startActivity(new Intent(this, MainActivity.class).putExtra("tab", 3).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Exception ignored) { }
+        stopSelf();
         return START_NOT_STICKY;
+    }
+
+    private void shuffle(java.util.List<Song> songs, String from) {
+        if (songs == null || songs.isEmpty()) return;
+        Player.get(this).playList(new java.util.ArrayList<>(songs), -1, from, true);
     }
 
     private void goForeground(Notification n) {

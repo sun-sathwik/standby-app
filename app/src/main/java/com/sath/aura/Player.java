@@ -441,5 +441,6 @@ final class Player implements MediaPlayer.OnPreparedListener, MediaPlayer.OnComp
     void fire() {
         for (Runnable r : new ArrayList<>(listeners)) r.run();
         if (PlaybackService.I != null) PlaybackService.I.update();
+        AuraWidget.push(ctx, false);
     }
 }
