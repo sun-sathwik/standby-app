@@ -46,6 +46,16 @@ jobs:
           make_latest: false
           target_commitish: ${{ github.sha }}
 
+      - name: Share the APK on the music-apk branch
+        if: steps.build.outcome == 'success'
+        run: |
+          mkdir -p /tmp/apk && cp Aura.apk /tmp/apk/ && cd /tmp/apk
+          git init -q -b music-apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -q -m "Aura.apk build ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" music-apk
+
       - name: Make sample songs
         if: steps.build.outcome == 'success'
         run: |
