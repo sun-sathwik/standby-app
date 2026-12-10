@@ -44,6 +44,7 @@ jobs:
           body: Download Aura.apk below on your phone and open it to install.
           files: Aura.apk
           make_latest: false
+          target_commitish: ${{ github.sha }}
 
       - name: Make sample songs
         if: steps.build.outcome == 'success'

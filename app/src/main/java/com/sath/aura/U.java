@@ -26,6 +26,10 @@ final class U {
     static final int DIM = 0xFFA7A6B8;
     static final int FAINT = 0x66FFFFFF;
     static final int ACCENT = 0xFFC79BFF;   // soft violet
+    static final int GREEN = 0xFF1ED760;    // classic theme accent
+    static final int CLASSIC_BG = 0xFF121212;
+    /** true = Liquid glass theme, false = Classic dark (flat). */
+    static boolean GLASS = true;
     static final int ACCENT2 = 0xFF7FD8FF;  // ice blue
 
     static final Typeface REG = Typeface.create("sans-serif", Typeface.NORMAL);

@@ -61,15 +61,15 @@ shot 05_home 3
 # play everything; tap a song row to check touch works
 go --es play added
 shot 06_playing_mini 3
-go --es nowPlaying true
+adb shell input tap 540 2030
 shot 07_now_playing 3
 adb shell input swipe 540 1900 540 700 400
 shot 08_np_scrolled 2
 go --ei tab 0
-go --es play "album:Neon Hours"
+go --es play "'album:Neon Hours'"
 adb shell input keyevent KEYCODE_MEDIA_NEXT
 sleep 2
-go --es nowPlaying true
+go --ez nowPlaying true
 sleep 2
 adb shell input swipe 540 1900 540 700 400
 shot 09_np_lyrics_card 2
@@ -78,7 +78,6 @@ shot 10_lyrics_full 5
 adb shell input keyevent KEYCODE_BACK
 go --es sheet queue
 shot 11_queue 2
-adb shell input keyevent KEYCODE_BACK
 adb shell input keyevent KEYCODE_BACK
 go --ei tab 1
 shot 12_search 2
@@ -92,7 +91,7 @@ go --ei tab 0
 go --es open "liked"
 shot 16_liked_empty 2
 go --ei tab 2
-go --es open "artist:Kite Theory"
+go --es open "'artist:Kite Theory'"
 shot 17_artist 2
 go --es sheet song
 shot 18_song_menu 2
@@ -101,8 +100,20 @@ go --es sheet settings
 shot 19_settings 2
 adb shell input keyevent KEYCODE_BACK
 go --ei tab 0
-go --es open "mix:Lumen Coast"
+go --es open "'mix:Lumen Coast'"
 shot 20_mix 2
+# ---- classic theme
+go --ei tab 0
+go --es theme classic
+shot 22_classic_home 4
+go --ez nowPlaying true
+shot 23_classic_player 3
+go --ei tab 2
+shot 24_classic_library 2
+go --es sheet settings
+shot 25_classic_settings 2
+adb shell input keyevent KEYCODE_BACK
+go --es theme glass
 adb shell cmd statusbar expand-notifications
 shot 21_notification 2
 adb shell cmd statusbar collapse

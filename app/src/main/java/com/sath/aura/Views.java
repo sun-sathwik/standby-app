@@ -30,6 +30,15 @@ final class Views {
 
         Bg(Context c) { super(c); base.setColor(U.BG); }
 
+        static final class TopWash {
+            final int h; final Paint p = new Paint();
+            TopWash(int h, int col) {
+                this.h = h;
+                p.setShader(new android.graphics.LinearGradient(0, 0, 0, h * 0.45f, U.alpha(U.mix(col, 0xFF000000, 0.35f), 0x99), 0x00121212, Shader.TileMode.CLAMP));
+            }
+        }
+        TopWash top;
+
         void tint(int c) {
             float[] hsv = new float[3];
             android.graphics.Color.colorToHSV(c, hsv);
@@ -43,10 +52,18 @@ final class Views {
             invalidate();
         }
 
-        void setRunning(boolean r) { running = r; if (r) invalidate(); }
+        void setRunning(boolean r) { running = r && U.GLASS; invalidate(); }
 
         @Override protected void onDraw(Canvas c) {
             int w = getWidth(), h = getHeight();
+            if (!U.GLASS) { // classic: near-black with a soft wash of the album colour at the top
+                base.setColor(U.CLASSIC_BG);
+                c.drawRect(0, 0, w, h, base);
+                if (cols[0] != target[0]) { cols[0] = U.mix(cols[0], target[0], 0.08f); top = null; postInvalidateOnAnimation(); }
+                if (top == null || top.h != h) top = new TopWash(h, cols[0]);
+                c.drawRect(0, 0, w, h * 0.45f, top.p);
+                return;
+            }
             c.drawRect(0, 0, w, h, base);
             float t = (System.currentTimeMillis() - t0) / 1000f;
             boolean moving = false;

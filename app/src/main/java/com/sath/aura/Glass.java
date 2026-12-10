@@ -2,6 +2,7 @@ package com.sath.aura;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
@@ -59,6 +60,10 @@ final class Glass {
 
         void draw(Canvas c, RectF r, float rad) {
             fill.setColor(tint);
+            if (!U.GLASS) { // classic: flat, no rim of light
+                if (Color.alpha(tint) > 0) c.drawRoundRect(r, rad, rad, fill);
+                return;
+            }
             c.drawRoundRect(r, rad, rad, fill);
             c.drawRoundRect(r, rad, rad, sheen);
             float i = U.dp(1.6f);
@@ -111,6 +116,8 @@ final class Glass {
         private float blur = 26f;
         private float lens = 1.06f;
         private boolean broken;
+        /** What the panel looks like in the classic theme. */
+        android.graphics.drawable.Drawable flat;
 
         Pane(Context c, android.view.View source, float radiusDp, int tint, float strength) {
             super(c);
@@ -136,6 +143,14 @@ final class Glass {
             clip.reset();
             clip.addRoundRect(rect, rad, rad, Path.Direction.CW);
             look.size(w, h);
+            if (!U.GLASS) {
+                if (flat != null) { flat.setBounds(0, 0, w, h); flat.draw(c); }
+                else {
+                    look.fill.setColor(0xFF242424);
+                    c.drawRoundRect(rect, rad, rad, look.fill);
+                }
+                return;
+            }
             c.save();
             c.clipPath(clip);
             boolean drew = false;

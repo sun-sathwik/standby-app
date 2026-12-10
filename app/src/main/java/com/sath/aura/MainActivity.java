@@ -70,6 +70,7 @@ public class MainActivity extends Activity {
     Glass.Pane nav, mini;
     int topInset, botInset, imeInset;
     int accent = U.ACCENT;
+    static final String THEME_KEY = "glassTheme";
     int tab;
     final ArrayList<ArrayList<Page>> stacks = new ArrayList<>();
     final ArrayList<Object[]> titleViews = new ArrayList<>();
@@ -81,6 +82,8 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         U.init(this);
+        U.GLASS = getSharedPreferences("ui", MODE_PRIVATE).getBoolean(THEME_KEY, true);
+        accent = U.GLASS ? U.ACCENT : U.GREEN;
         Art.ctx = getApplicationContext();
         lib = Library.get(this);
         pl = Player.get(this);
@@ -156,7 +159,17 @@ public class MainActivity extends Activity {
 
     private void handleIntent(Intent i) {
         if (i == null) return;
-        // Shortcuts (also used by the automated screen test): tab, play, open, sheet, q
+        // Shortcuts (also used by the automated screen test): theme, tab, play, open, sheet, q
+        String theme = i.getStringExtra("theme");
+        if (theme != null) {
+            i.removeExtra("theme");
+            boolean g = !theme.equals("classic");
+            if (g != U.GLASS) {
+                getSharedPreferences("ui", MODE_PRIVATE).edit().putBoolean(THEME_KEY, g).commit();
+                recreate();
+                return;
+            }
+        }
         if (i.hasExtra("tab")) {
             if (sheetOpen) closeSheet();
             closeNpQuiet();
@@ -363,6 +376,14 @@ public class MainActivity extends Activity {
         nav.addView(navRow, new FrameLayout.LayoutParams(MP, MP));
         root.addView(nav, U.flp(MP, dp(66), Gravity.BOTTOM));
 
+        if (!U.GLASS) {
+            nav.flat = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x00121212, 0xE6000000, 0xFF000000});
+            navBubble.setVisibility(View.GONE);
+            GradientDrawable mf = new GradientDrawable();
+            mf.setColor(0xFF2A2A2A);
+            mf.setCornerRadius(dp(8));
+            mini.flat = mf;
+        }
         buildNp();
         sheetLayer = new FrameLayout(this);
         sheetLayer.setVisibility(View.GONE);
@@ -389,7 +410,7 @@ public class MainActivity extends Activity {
     }
 
     int chromeBottom() {
-        int h = botInset + dp(10) + dp(66) + dp(12);
+        int h = U.GLASS ? botInset + dp(10) + dp(66) + dp(12) : botInset + dp(66) + dp(12);
         if (pl.cur() != null) h += dp(62) + dp(8);
         return h;
     }
@@ -397,10 +418,17 @@ public class MainActivity extends Activity {
     void layoutChrome() {
         boolean typing = imeInset > dp(80);
         FrameLayout.LayoutParams n = (FrameLayout.LayoutParams) nav.getLayoutParams();
-        n.setMargins(dp(14), 0, dp(14), botInset + dp(10));
-        nav.setLayoutParams(n);
         FrameLayout.LayoutParams m = (FrameLayout.LayoutParams) mini.getLayoutParams();
-        m.setMargins(dp(10), 0, dp(10), botInset + dp(10) + dp(66) + dp(8));
+        if (U.GLASS) {
+            n.setMargins(dp(14), 0, dp(14), botInset + dp(10));
+            m.setMargins(dp(10), 0, dp(10), botInset + dp(10) + dp(66) + dp(8));
+        } else { // classic: bar across the whole bottom edge, player resting just above it
+            n.setMargins(0, 0, 0, 0);
+            n.height = dp(66) + botInset;
+            nav.setPadding(0, dp(4), 0, botInset);
+            m.setMargins(dp(8), 0, dp(8), botInset + dp(66) + dp(2));
+        }
+        nav.setLayoutParams(n);
         mini.setLayoutParams(m);
         nav.setVisibility(typing ? View.GONE : View.VISIBLE);
         mini.setVisibility(typing || pl.cur() == null ? View.GONE : View.VISIBLE);
@@ -546,7 +574,8 @@ public class MainActivity extends Activity {
         p.setPadding(dp(18), 0, dp(18), 0);
         int fg = primary ? 0xFF0B0B12 : INK;
         if (primary) {
-            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{U.mix(accent, 0xFFFFFFFF, 0.35f), accent});
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    new int[]{U.GLASS ? U.mix(accent, 0xFFFFFFFF, 0.35f) : accent, accent});
             g.setCornerRadius(dp(100));
             p.setBackground(g);
         } else p.setBackground(Glass.Bg.pill());
@@ -570,7 +599,8 @@ public class MainActivity extends Activity {
         iv.setPadding(dp(pad), dp(pad), dp(pad), dp(pad));
         if (bgColor == 0) iv.setBackground(new Glass.Bg(100, 0x1AFFFFFF, 1f));
         else {
-            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{U.mix(bgColor, 0xFFFFFFFF, 0.4f), bgColor});
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    new int[]{U.GLASS ? U.mix(bgColor, 0xFFFFFFFF, 0.4f) : bgColor, bgColor});
             g.setShape(GradientDrawable.OVAL);
             iv.setBackground(g);
             iv.setElevation(dp(6));
@@ -651,6 +681,7 @@ public class MainActivity extends Activity {
             case "mix": case "genre": case "decade": {
                 ImageView iv = new ImageView(this);
                 iv.setImageDrawable(new Art.Cover(g.key, g.title, g.kind.equals("mix") ? Ic.NOTE : 0));
+                if (sizeDp < 80) iv.setImageDrawable(new Art.Cover(g.key, null, g.kind.equals("mix") ? Ic.NOTE : Ic.ALBUM));
                 v = iv; break;
             }
             case "special": {
@@ -1567,6 +1598,12 @@ public class MainActivity extends Activity {
         sheetLayer.addView(scrim, new FrameLayout.LayoutParams(MP, MP));
         sheetPane = new Glass.Pane(this, npOpen ? np : content, 30, 0x2E15141E, 1f);
         sheetPane.setBlur(34);
+        if (!U.GLASS) {
+            GradientDrawable sf = new GradientDrawable();
+            sf.setColor(0xFF242424);
+            sf.setCornerRadius(dp(16));
+            sheetPane.flat = sf;
+        }
         sheetPane.setClickable(true);
         ScrollView sv = new ScrollView(this) {
             @Override protected void onMeasure(int w, int h) {
@@ -1877,6 +1914,14 @@ public class MainActivity extends Activity {
 
     void settingsSheet() {
         LinearLayout b = showSheet("Settings");
+        TextView th = U.text(this, "Theme", 14, DIM, U.MED);
+        th.setPadding(dp(20), dp(6), dp(20), dp(8));
+        b.addView(th);
+        LinearLayout tr = U.row(this);
+        tr.setPadding(dp(16), 0, dp(16), dp(10));
+        tr.addView(themeCard("Liquid glass", true));
+        tr.addView(themeCard("Classic dark", false));
+        b.addView(tr);
         TextView h = U.text(this, "Playback speed", 14, DIM, U.MED);
         h.setPadding(dp(20), dp(6), dp(20), dp(8));
         b.addView(h);
@@ -1903,6 +1948,60 @@ public class MainActivity extends Activity {
         item(b, Ic.CLOCK, "Clear search history", () -> { lib.searches.clear(); lib.save(); toast("Search history cleared"); });
         note(b, "Aura keeps your music on this phone. " + U.plural(lib.songs.size(), "song") + " · " + U.plural(lib.playlists.size(), "playlist") + ".")
                 .setPadding(dp(20), dp(14), dp(20), 0);
+    }
+
+    /** A small preview of each theme; tapping one switches the whole app. */
+    View themeCard(String name, final boolean glass) {
+        boolean on = U.GLASS == glass;
+        LinearLayout c = U.col(this);
+        c.setPadding(dp(10), dp(10), dp(10), dp(12));
+        GradientDrawable frame = new GradientDrawable();
+        frame.setCornerRadius(dp(16));
+        frame.setStroke(dp(on ? 2 : 1), on ? (glass ? U.ACCENT : U.GREEN) : 0x33FFFFFF);
+        frame.setColor(0x14FFFFFF);
+        c.setBackground(frame);
+        FrameLayout prev = new FrameLayout(this);
+        GradientDrawable pbg = glass
+                ? new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFF4B2FA8, 0xFF0E1B3D, 0xFF5A1F55})
+                : new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF3A2A5C, 0xFF121212, 0xFF121212});
+        pbg.setCornerRadius(dp(10));
+        prev.setBackground(pbg);
+        View bar = new View(this);
+        if (glass) bar.setBackground(new Glass.Bg(100, 0x26FFFFFF, 1f));
+        else { GradientDrawable g = new GradientDrawable(); g.setColor(0xFF000000); g.setCornerRadii(new float[]{0, 0, 0, 0, dp(10), dp(10), dp(10), dp(10)}); bar.setBackground(g); }
+        FrameLayout.LayoutParams bp = U.flp(MP, dp(glass ? 16 : 18), Gravity.BOTTOM);
+        if (glass) bp.setMargins(dp(8), 0, dp(8), dp(6));
+        prev.addView(bar, bp);
+        View mini = new View(this);
+        if (glass) mini.setBackground(new Glass.Bg(8, 0x26FFFFFF, 1f));
+        else { GradientDrawable g = new GradientDrawable(); g.setColor(0xFF3B2F55); g.setCornerRadius(dp(4)); mini.setBackground(g); }
+        FrameLayout.LayoutParams mp = U.flp(MP, dp(12), Gravity.BOTTOM);
+        mp.setMargins(dp(8), 0, dp(8), dp(glass ? 26 : 22));
+        prev.addView(mini, mp);
+        View dot = new View(this);
+        GradientDrawable d = new GradientDrawable();
+        d.setShape(GradientDrawable.OVAL);
+        d.setColor(glass ? U.ACCENT : U.GREEN);
+        dot.setBackground(d);
+        FrameLayout.LayoutParams dp2 = U.flp(dp(14), dp(14), Gravity.TOP | Gravity.START);
+        dp2.setMargins(dp(10), dp(10), 0, 0);
+        prev.addView(dot, dp2);
+        c.addView(prev, U.lp(MP, dp(96)));
+        TextView t = U.text(this, name, 14.5f, INK, U.MED);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(0, dp(10), 0, 0);
+        c.addView(t, U.lp(MP, WC));
+        c.setOnClickListener(v -> {
+            if (U.GLASS == glass) return;
+            getSharedPreferences("ui", MODE_PRIVATE).edit().putBoolean(THEME_KEY, glass).apply();
+            closeSheet();
+            U.MAIN.postDelayed(this::recreate, 260);
+        });
+        U.press(c);
+        LinearLayout.LayoutParams lp = U.lpm(0, WC, dp(4), 0, dp(4), 0);
+        lp.weight = 1;
+        c.setLayoutParams(lp);
+        return c;
     }
 
     View chip(String label, boolean on, View.OnClickListener l) {
@@ -2062,6 +2161,7 @@ public class MainActivity extends Activity {
         npScrim.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{Build.VERSION.SDK_INT >= 31 ? 0x59000000 : 0xB3000000, 0x80000000, 0xE6050508}));
         np.addView(npScrim, new FrameLayout.LayoutParams(MP, MP));
+        if (!U.GLASS) { npBgArt.setVisibility(View.GONE); np.setBackgroundColor(U.CLASSIC_BG); }
 
         npScroll = new ScrollView(this);
         npScroll.setVerticalScrollBarEnabled(false);
@@ -2270,7 +2370,9 @@ public class MainActivity extends Activity {
         if (!s.id.equals(npSong)) {
             npSong = s.id;
             Art.into(npArt, s, dp(900));
-            Art.into(npBgArt, s, dp(160));
+            if (U.GLASS) Art.into(npBgArt, s, dp(160));
+            else Art.color(s, c -> npScrim.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{U.mix(c, 0xFF000000, 0.35f), U.mix(c, 0xFF000000, 0.72f), U.CLASSIC_BG})));
             npLyrics = null;
         }
         if (!npTitle.getText().toString().equals(s.title)) npTitle.setText(s.title);
@@ -2453,11 +2555,16 @@ public class MainActivity extends Activity {
         updateMini();
         layoutChrome();
         if (npOpen) refreshNp();
-        if (s != null) Art.color(s, c -> { bg.tint(c); setAccent(c); });
+        if (s != null) Art.color(s, c -> {
+            bg.tint(c);
+            setAccent(c);
+            if (!U.GLASS && mini.flat instanceof GradientDrawable) { ((GradientDrawable) mini.flat).setColor(U.mix(c, 0xFF000000, 0.55f)); mini.invalidate(); }
+        });
         if (lyrOpen && s != null && !s.id.equals(npSong)) { closeLyrics(); }
     };
 
     void setAccent(int c) {
+        if (!U.GLASS) return;
         float[] hsv = new float[3];
         Color.colorToHSV(c, hsv);
         hsv[1] = Math.min(hsv[1], 0.55f);
