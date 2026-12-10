@@ -195,7 +195,8 @@ final class Library {
     void scanPhone(final Done cb) {
         io.execute(() -> {
             HashSet<String> have = new HashSet<>();
-            for (Song s : new ArrayList<>(songs)) have.add(s.src);
+            HashSet<String> same = new HashSet<>();
+            for (Song s : new ArrayList<>(songs)) { have.add(s.src); same.add(sameKey(s.title, s.artist, s.duration)); }
             final ArrayList<Song> found = new ArrayList<>();
             String err = null;
             Uri base = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
@@ -219,6 +220,7 @@ final class Library {
                     s.year = c.getInt(5);
                     s.genre = "";
                     s.origin = Song.ON_PHONE;
+                    if (same.contains(sameKey(s.title, s.artist, s.duration))) continue; // already uploaded
                     s.added = System.currentTimeMillis();
                     found.add(s);
                 }
@@ -230,6 +232,10 @@ final class Library {
                 if (cb != null) cb.done(found.size(), ferr);
             });
         });
+    }
+
+    static String sameKey(String t, String a, long d) {
+        return (t + "|" + a).toLowerCase(Locale.ROOT) + "|" + (d / 2000);
     }
 
     void addSong(Song s) {
