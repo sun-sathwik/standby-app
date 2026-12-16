@@ -222,15 +222,15 @@ final class TimerCard extends Card {
             int k = Math.round(pos[col]);
             for (int r = k - 3; r <= k + 3; r++) {
                 float o = r - pos[col];
+                if (Math.abs(o) > 2.6f) continue;
                 double ang = o * 0.42;
-                if (Math.abs(ang) >= Math.PI / 2) continue;
                 float cos = (float) Math.cos(ang);
                 float y = cy + (float) Math.sin(ang) * rowH / 0.42f;
                 float near = Math.max(0f, 1f - Math.abs(o)); // 1 at the band, 0 a row away
                 float size = ns * (0.78f + 0.22f * cos);
                 int col0 = Motion.mix(DIM, INK, near);
                 text(c, String.valueOf(wrap(r, SIZES[col])), numR, mid(y, size, REG), size,
-                        alpha(col0, cos * cos), REG, Paint.Align.RIGHT);
+                        alpha(col0, cos * cos * cos), REG, Paint.Align.RIGHT);
             }
             text(c, UNITS[col], numR + colW * 0.07f, mid(cy, us, MED), us, INK, MED, Paint.Align.LEFT);
         }
