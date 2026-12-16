@@ -10,7 +10,7 @@ An iPhone-style StandBy screen for Android, built for the Motorola Edge 70 Pro.
 - **Clocks page** (swipe left): full-screen Analog, Digital, Solar and Float faces. Swipe up or down to change.
 - **Night mode:** when the room is dark (light sensor), everything turns dim red.
 - **Screen saver:** starts by itself while charging (see below).
-- **Timer** rings with your alarm sound and vibrates. **Stopwatch** has laps.
+- **Timer:** set it with iPhone-style wheels (hours, minutes, seconds). It rings with your alarm sound and vibrates. **Stopwatch** has laps.
 - Burn-in protection: the screen shifts by a few pixels each minute.
 
 Long-press anywhere for settings.

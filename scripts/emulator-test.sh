@@ -56,9 +56,10 @@ shot 02_widgets 1
 # left stack: swipe up -> Timer
 swipe $(pct $W 250) $(pct $H 750) $(pct $W 250) $(pct $H 250)
 shot 03_timer
-# tap the "1m" preset, then Start
-tap $(pct $W 335) $(pct $H 250)
-tap $(pct $W 426) $(pct $H 830)
+# wheels start at 0:00:00 — tap the minutes number below the band (1 min), then Start
+tap $(pct $W 257) $(pct $H 600)
+shot 03b_wheel_1min 1
+tap $(pct $W 400) $(pct $H 870)
 shot 04_timer_running 3
 TIMER_STARTED=$(date +%s)
 

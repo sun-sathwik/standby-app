@@ -51,7 +51,9 @@ public final class StandbyView extends FrameLayout implements SensorEventListene
     private final GestureDetector gestures;
     private final float dens;
 
-    private boolean running;
+    private boolean running, ringShown;
+    private float nightF;
+    private android.animation.ValueAnimator nightAnim;
     private long lastSec = -1, lastMin = -1, lastCal;
     private int lastDay;
     private int nightState = -1;
@@ -249,10 +251,20 @@ public final class StandbyView extends FrameLayout implements SensorEventListene
         boolean sec = s != lastSec;
         lastSec = s;
         Timers.check(getContext(), now);
-        if (Timers.ringing) {
-            if (ringing.getVisibility() != VISIBLE) ringing.setVisibility(VISIBLE);
-        } else if (ringing.getVisibility() == VISIBLE) {
-            ringing.setVisibility(GONE);
+        if (Timers.ringing != ringShown) {
+            ringShown = Timers.ringing;
+            ringing.animate().cancel();
+            if (ringShown) {
+                // fades and grows in; leaves faster than it came
+                ringing.setVisibility(VISIBLE);
+                ringing.setAlpha(0f);
+                ringing.setScaleX(0.98f);
+                ringing.setScaleY(0.98f);
+                ringing.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(280).setInterpolator(Motion.OUT).start();
+            } else {
+                ringing.animate().alpha(0f).setDuration(180).setInterpolator(Motion.OUT)
+                        .withEndAction(() -> ringing.setVisibility(GONE)).start();
+            }
         }
         for (Tick t : ticks) t.tick(now, sec);
         if (sec) {
@@ -268,8 +280,10 @@ public final class StandbyView extends FrameLayout implements SensorEventListene
         evalNight();
         // burn-in protection: shift everything by a few pixels each minute
         float r = 3 * dens;
-        content.setTranslationX((float) ((Math.random() * 2 - 1) * r));
-        content.setTranslationY((float) ((Math.random() * 2 - 1) * r));
+        // drift slowly to the new spot so the shift is never noticed
+        content.animate().translationX((float) ((Math.random() * 2 - 1) * r))
+                .translationY((float) ((Math.random() * 2 - 1) * r))
+                .setDuration(1500).setInterpolator(Motion.IN_OUT).start();
         int day = Fmt.key(now);
         if (day != lastDay || now - lastCal > 5 * 60000) {
             lastDay = day;
@@ -291,24 +305,51 @@ public final class StandbyView extends FrameLayout implements SensorEventListene
         }
         int st = n ? 1 : 0;
         if (st == nightState) return;
+        boolean first = nightState == -1;
         nightState = st;
-        if (n) {
-            // everything becomes dim red, like iPhone Night Mode
-            float b = 0.85f;
-            ColorMatrix cm = new ColorMatrix(new float[]{
-                    0.3f * b, 0.59f * b, 0.11f * b, 0, 0,
-                    0, 0, 0, 0, 0,
-                    0, 0, 0, 0, 0,
-                    0, 0, 0, 1, 0});
-            Paint lp = new Paint();
-            lp.setColorFilter(new ColorMatrixColorFilter(cm));
-            content.setLayerType(LAYER_TYPE_HARDWARE, lp);
-            ringing.setLayerType(LAYER_TYPE_HARDWARE, lp);
+        if (nightAnim != null) nightAnim.cancel();
+        float target = n ? 1f : 0f;
+        if (first || !Motion.enabled()) {
+            applyNight(target);
         } else {
-            content.setLayerType(LAYER_TYPE_NONE, null);
-            ringing.setLayerType(LAYER_TYPE_NONE, null);
+            // a calm fade into (or out of) red, since it happens when the room light changes
+            nightAnim = android.animation.ValueAnimator.ofFloat(nightF, target);
+            nightAnim.setDuration(700);
+            nightAnim.setInterpolator(Motion.IN_OUT);
+            nightAnim.addUpdateListener(an -> applyNight((float) an.getAnimatedValue()));
+            nightAnim.start();
         }
         host.onNight(n);
+    }
+
+    /** f = 0 normal colours, 1 everything dim red, like iPhone Night Mode. */
+    private void applyNight(float f) {
+        nightF = f;
+        if (f <= 0f) {
+            content.setLayerType(LAYER_TYPE_NONE, null);
+            ringing.setLayerType(LAYER_TYPE_NONE, null);
+            return;
+        }
+        float b = 0.85f;
+        float[] red = {
+                0.3f * b, 0.59f * b, 0.11f * b, 0, 0,
+                0, 0, 0, 0, 0,
+                0, 0, 0, 0, 0,
+                0, 0, 0, 1, 0};
+        float[] m = new float[20];
+        for (int i = 0; i < 20; i++) {
+            float id = (i == 0 || i == 6 || i == 12 || i == 18) ? 1f : 0f;
+            m[i] = id + (red[i] - id) * f;
+        }
+        Paint lp = new Paint();
+        lp.setColorFilter(new ColorMatrixColorFilter(new ColorMatrix(m)));
+        layer(content, lp);
+        layer(ringing, lp);
+    }
+
+    private static void layer(View v, Paint lp) {
+        if (v.getLayerType() == LAYER_TYPE_HARDWARE) v.setLayerPaint(lp);
+        else v.setLayerType(LAYER_TYPE_HARDWARE, lp);
     }
 
     @Override

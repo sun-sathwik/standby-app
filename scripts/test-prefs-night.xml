@@ -1,5 +1,7 @@
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
+    <long name="t_dur" value="0" />
+    <long name="t_left" value="0" />
     <string name="night">on</string>
     <boolean name="welcomed" value="true" />
 </map>

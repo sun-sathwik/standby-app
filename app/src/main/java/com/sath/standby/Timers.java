@@ -50,6 +50,7 @@ final class Timers {
             run = false;
         } else {
             if (left <= 0) left = dur;
+            if (left <= 0) return; // nothing set on the wheels
             end = now + left;
             run = true;
         }
@@ -64,7 +65,7 @@ final class Timers {
 
     static void setDuration(Context c, long d) {
         if (run) return;
-        dur = Math.max(10000, Math.min(d, 24L * 3600000));
+        dur = Math.max(0, Math.min(d, 24L * 3600000 - 1000));
         left = dur;
         save(c);
     }
