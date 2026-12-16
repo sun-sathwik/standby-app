@@ -25,6 +25,7 @@ import java.util.List;
 public class MainActivity extends Activity implements StandbyView.Host {
     private static final int REQ_CAL = 7;
     private StandbyView view;
+    private Updater updater;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -37,6 +38,7 @@ public class MainActivity extends Activity implements StandbyView.Host {
             lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             w.setAttributes(lp);
         }
+        updater = new Updater(this);
         view = new StandbyView(this, this);
         setContentView(view);
 
@@ -57,6 +59,7 @@ public class MainActivity extends Activity implements StandbyView.Host {
 
     private void handleIntent(Intent i) {
         if (i == null) return;
+        if (updater.handle(i)) return;
         if (i.getBooleanExtra("calendar", false)) requestCalendar();
         else if (i.getBooleanExtra("settings", false)) openSettings();
     }
@@ -66,6 +69,7 @@ public class MainActivity extends Activity implements StandbyView.Host {
         super.onResume();
         hideBars();
         view.start();
+        updater.maybeCheck();
     }
 
     @Override
@@ -173,6 +177,7 @@ public class MainActivity extends Activity implements StandbyView.Host {
                 "World clock cities…",
                 "Google Calendar access: " + (cal ? "Allowed" : "Not allowed"),
                 "Start automatically while charging…",
+                "Check for updates (you have build " + updater.installedBuild() + ")",
                 "Close"};
         dialog().setTitle("StandBy settings").setItems(items, (d, which) -> {
             switch (which) {
@@ -196,6 +201,9 @@ public class MainActivity extends Activity implements StandbyView.Host {
                     return;
                 case 6:
                     screenSaverHelp();
+                    return;
+                case 7:
+                    updater.check(true);
                     return;
                 default:
                     return;

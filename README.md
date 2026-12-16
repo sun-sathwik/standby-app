@@ -21,6 +21,11 @@ Long-press anywhere for settings.
 2. Download **StandBy.apk** and open it. Allow "Install unknown apps" for your browser when asked.
 3. Open StandBy and allow calendar access.
 
+## Updates
+
+StandBy checks this repo for a new build every few hours and offers to install it. You can also
+long-press → *Check for updates*. The first time, Android asks you to allow StandBy to install apps.
+
 ## Start automatically while charging
 
 Phone **Settings → Display → Screen saver** (or long-press in the app → *Start automatically while charging*):
